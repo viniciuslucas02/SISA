@@ -1,0 +1,92 @@
+<nav class="bg-white shadow-md fixed w-full z-10 top-0 left-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="#" class="text-2xl font-bold text-[#EB1E1E]">SISA</a>
+        </div>
+
+        <!-- Botão mobile -->
+        <div class="flex items-center md:hidden">
+          <button id="menu-btn" class="text-gray-700 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Links (desktop) -->
+        <div class="hidden md:flex space-x-6 items-center">
+
+          <a class="inline-flex items-center px-3 py-2 mr-0 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-blue-50"
+            href="{% url 'appHome' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-camera w-4 h-4 mr-2">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+              </path>
+              <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+            Acesso facial
+          </a>
+
+          <a class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-blue-50"
+            href="{% url 'leitura_cartao' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-credit-card w-4 h-4 mr-2">
+              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+              <line x1="2" x2="22" y1="10" y2="10"></line>
+            </svg>
+            Leitura cartão
+          </a>
+
+        <a class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+        href="{% url 'cadastro' %}" data-discover="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus w-4 h-4 mr-2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line>
+          </svg>
+          Cadastro
+        </a>  
+
+           <a class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100" 
+          href="{% url 'estudantes' %}" data-discover="true" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users w-4 h-4 mr-2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+            Estudantes
+          </a>
+
+          <a class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100" 
+          href="{% url 'relatorios' %}" data-discover="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart3 w-4 h-4 mr-2">
+            <path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>
+          </svg>
+          Relatórios
+        </a>
+
+
+          <a href="#" class="bg-[#EB1E1E] text-white px-4 py-2 rounded-lg hover:bg-[#BF0000] transition">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Início</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Sobre</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Serviços</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Contato</a>
+      <a href="#"
+        class="block text-center bg-blue-600 text-white mx-4 my-2 py-2 rounded-lg hover:bg-blue-700 transition">Cadastro</a>
+    </div>
+  </nav>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>

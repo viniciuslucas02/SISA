@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISA - Leitura Cartão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+</head>
+<body>
+    {% include 'appHome/navbar.html' %}
+
+    <main class="max-w-7xl mx-auto py-6 px-4 mt-16 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      
+      <!-- Cabeçalho -->
+      <div class="bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-4">
+        <h1 class="text-2xl font-bold text-white flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               class="lucide lucide-credit-card w-6 h-6 mr-3">
+            <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+            <line x1="2" x2="22" y1="10" y2="10"></line>
+          </svg>
+          Leitura do Cartão de Estudante
+        </h1>
+      </div>
+
+      <!-- Corpo -->
+      <div class="p-8">
+        <!-- Ícone e texto inicial -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-24 h-24 bg-purple-100 rounded-full mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-credit-card w-12 h-12 text-purple-600">
+              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+              <line x1="2" x2="22" y1="10" y2="10"></line>
+            </svg>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-900 mb-2">
+            Sistema de Leitura com QR Code
+          </h2>
+          <p class="text-lg font-medium text-gray-600">
+            Aproxime seu cartão do leitor de QR Code
+          </p>
+        </div>
+
+        <!-- Campo de UID -->
+        <div class="space-y-6">
+          <div>
+            <label for="cardUID" class="block text-sm font-medium text-gray-700 mb-2">
+              UID do Cartão
+            </label>
+            <div class="flex space-x-3">
+              <input
+                type="text"
+                id="cardUID"
+                placeholder="Digite o UID ou aproxime o cartão"
+                class="flex-1 px-4 py-3 border border-gray-300 rounded-lg
+                       focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              />
+              <button
+                class="px-4 py-3 bg-gray-100 hover:bg-gray-200 disabled:bg-gray-50
+                       text-gray-700 rounded-lg transition-colors flex items-center space-x-2"
+                title="Simular leitura de cartão"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-scan w-5 h-5">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                </svg>
+                <span class="hidden sm:inline">Simular</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botão de validar -->
+          <button
+            disabled
+            class="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400
+                   text-white font-medium py-3 px-4 rounded-lg transition-colors
+                   flex items-center justify-center space-x-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-credit-card w-5 h-5">
+              <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+              <line x1="2" x2="22" y1="10" y2="10"></line>
+            </svg>
+            <span>Validar Cartão</span>
+          </button>
+
+          <!-- Instruções -->
+          <div class="bg-gray-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Instruções</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
+                  <span class="text-xs font-bold text-purple-600">1</span>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">Leitura</h4>
+                  <p class="text-sm text-gray-600">Aproxime o QR Code presente no verso do seu cartão da Fatec no leitor</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
+                  <span class="text-xs font-bold text-purple-600">2</span>
+                </div>
+                <div>
+                  <h4 class="font-medium text-gray-900">Validação</h4>
+                  <p class="text-sm text-gray-600">Se estiver cadastrado, o sistema irá liberar o acesso a você</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</main>
+
+    
+</body>
+</html>

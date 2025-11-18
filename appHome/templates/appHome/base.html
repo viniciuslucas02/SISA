@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>SISA - Sistema Integrado de Segurança e Acesso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <link rel="stylesheet" href="{% static 'dist/style.css' %}">
+</head>
+
+<body class="bg-gray-100">
+
+    {% include 'appHome/navbar.html' %}
+
+  <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto mt-16">
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-[#EB1E1E] bg-gradient-to-r from-[#EB1E1E] via-[#D71010] to-[#BF0000] px-6 py-4">
+          <h1 class="text-2xl font-bold text-white flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-camera w-6 h-6 mr-3">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+              </path>
+              <circle cx="12" cy="13" r="3"></circle>
+            </svg>Acesso por Reconhecimento Facial
+          </h1>
+        </div>
+        <div class="p-6">
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="relative">
+                <div class="bg-gray-900 rounded-lg overflow-hidden aspect-video transform scale-x-[-1]">
+                  <video id="video" autoplay playsinline class="w-full h-full object-cover"></video>
+                  <canvas id="canvas" hidden></canvas>
+                  <div id="result">Aponte a câmera para o QR Code...</div>
+                </div>
+              </div>
+              <button
+                class="w-full bg-[#EB1E1E] hover:bg-[#BF0000] disabled:bg-red-400 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-camera w-5 h-5">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                  </path>
+                  <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+                <span>Iniciar Reconhecimento</span>
+              </button>
+            </div>
+            <div class="space-y-6">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <div class="flex items-center space-x-3 mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-camera w-5 h-5 text-gray-600">
+                    <path
+                      d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                    </path>
+                    <circle cx="12" cy="13" r="3"></circle>
+                  </svg>
+                  <h3 class="text-lg font-semibold text-gray-900">Status do Sistema</h3>
+                </div>
+                <p class="text-lg font-medium text-gray-600">Olhe para a câmera para validar seu acesso</p>
+              </div>
+              <div class="border border-gray-200 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Método Alternativo</h3>
+                <p class="text-gray-600 mb-4">Caso o reconhecimento facial não funcione, você pode usar seu cartão de
+                  estudante.</p>
+                <button
+                  class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-credit-card w-5 h-5">
+                    <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                    <line x1="2" x2="22" y1="10" y2="10"></line>
+                  </svg>
+                  <span>Acessar com Cartão</span>
+                </button>
+              </div>
+              <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 class="text-sm font-semibold text-blue-900 mb-2">Instruções:</h4>
+                <ul class="text-sm text-blue-800 space-y-1">
+                  <li>• Mantenha o rosto centralizado na tela</li>
+                  <li>• Certifique-se de que há boa iluminação</li>
+                  <li>• Remova óculos escuros se estiver usando</li>
+                  <li>• Olhe diretamente para a câmera</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const resultado = document.getElementById("result");
+
+    let scanning = true; // controla o loop
+    let stream = null;
+
+    // 🔹 Função para pegar o token CSRF
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+
+    // 🔹 Ativa a câmera
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+      .then(s => {
+        stream = s;
+        video.srcObject = stream;
+        video.play();
+        requestAnimationFrame(scanQRCode);
+      })
+      .catch(err => {
+        resultado.innerText = "Erro ao acessar a câmera: " + err;
+      });
+
+    // 🔹 Função para parar a câmera
+    function stopCamera() {
+      scanning = false;
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+      console.log("📷 Câmera parada");
+    }
+    function startCameraAgain() {
+      if (stream) {
+        // caso ainda tenha algum track parado, garante que limpa
+        stream.getTracks().forEach(track => track.stop());
+      }
+
+      scanning = true; // volta a permitir leitura
+
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+        .then(s => {
+          stream = s;
+          video.srcObject = stream;
+          video.play();
+          requestAnimationFrame(scanQRCode); // volta a escanear
+          resultado.innerText = "Câmera reativada. Aponte para o QR Code...";
+          console.log("📷 Câmera reiniciada");
+        })
+        .catch(err => {
+          resultado.innerText = "Erro ao reativar a câmera: " + err;
+        });
+    }
+
+    // 🔹 Leitura do QR Code
+    function scanQRCode() {
+      if (!scanning) return;
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: "dontInvert" });
+
+        if (code) {
+          resultado.innerHTML = `<b>QR Code detectado:</b> ${code.data}`;
+          stopCamera();
+
+          setTimeout(() => {
+            startCameraAgain();
+          }, 3000); // 🔴 para a câmera aqui
+
+          // ✅ Envia o QR code pro Django
+          fetch('/cadastrar/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrftoken
+            },
+            body: JSON.stringify({ url: code.data })
+          })
+            .then(response => response.json())
+            .then(data => {
+              console.log('Resposta do servidor:', data);
+              resultado.innerHTML += `<br><b>Título:</b> ${data.title || 'Sem título'}`;
+            })
+            .catch(error => {
+              console.error('Erro:', error);
+              resultado.innerText = "Erro ao enviar dados.";
+            });
+
+          return; // sai da função
+        } else {
+          resultado.innerText = "Aponte a câmera para o QR Code...";
+        }
+      }
+
+      requestAnimationFrame(scanQRCode);
+    }
+
+  </script>
+
+
+</body>
+
+</html>
